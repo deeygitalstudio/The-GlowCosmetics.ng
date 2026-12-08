@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>theglowcosmetics.ng</title>
+  <link rel="icon" type="image/png" href="image/logo2.png">
+    <link rel="stylesheet" href="w3.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <link rel="stylesheet" href="style.css">
+
+  <!-- <link rel="stylesheet" href="prestyled.css"> -->
+</head>
+<body class="bg-gray-100 w-full overflow-x-hidden">
+<header class="bg-[#8B3450] z-[999] text-center fixed top-0  w-full p-2 text-white shadow-md">
+  <p id="profile-initial" class="sm:text-xs text-center text-sm">You don't have an account with us yet, you need to register</p>
+</header>
+  <nav class="z-[999] bg-white top-8 fixed  w-full">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      
+      <!-- Logo -->
+         <a href="./index.html" class="text-2xl text-pink-600 font-bold text-gray-800"><img class="w-[80px] h-[80px]" alt="" src="./image/WhatsApp Image 2025-03-20 at 10.15.32_4a1051f1.jpg"></a>
+
+   
+      
+
+
+<div class="flex items-center gap-6">
+  <div class="flex items-center relative">
+     <a href="./cart.html"><img src="./image/basket_icon.png" alt=""  class="cursor-pointer w-5 "></a>
+     <span id="cart-count" class="absolute top-3 left-5 text-xs text-pink-500 font-semibold">0</span>
+  </div>
+
+ <a id="login-button" class="bg-[#8B3450] text-white cursor-pointer hidden lg:flex  px-7 py-2 rounded hover:bg-[#D2759D]" href="/login.html">Login</a>
+
+</div>
+
+
+
+ 
+      <!-- Mobile Menu Button -->
+      <button id="menubtn" class="md:hidden text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu (Sliding from Right) -->
+  <div id="mobile-menu" 
+     class="fixed top-0 right-0 w-2/3 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col space-y-6 p-6 z-50">
+  <button id="close-menu" class="self-end text-gray-600">
+    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Home</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Shop</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">About</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Contact</a>
+ <!-- <a id="login-button" href="/login.html"><button class="bg-[#8B3450] text-white cursor-pointer hidden lg:flex  px-7 py-2 rounded hover:bg-[#D2759D]">Login</button></a> -->
+</div>
+
+
+  </nav>
+
+
+
+  <section class="mt-[8.5rem] flex flex-col items-center justify-center p-5">
+    <div class="w-[370px] bg-white p-5 rounded-lg">
+  <div class="flex flex-col gap-4">
+    <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="paymentMethod" value="paystack" checked>  
+        <p class="font-semibold">Pay with Paystack <span class="text-xs text-gray-400">(Comming Soon)</span></p>
+    </label>
+    <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="paymentMethod" value="bankTransfer">  
+        <p class="font-semibold">Bank Transfer <span class="text-xs text-gray-400">(Recommended)</span></p>
+    </label>
+</div>
+
+<div id="bankDetails" class="hidden  p-4 rounded">
+    <p><strong>Bank Name:</strong> XYZ Bank</p>
+    <p><strong>Account Number:</strong> 0123456789</p>
+    <p><strong>Account Name:</strong> Your Business Name</p>
+    <p class="text-sm text-gray-600">After making the transfer, click "I Have Paid".</p>
+    <button id="check" class="bg-green-500 text-white px-4 py-2 rounded mt-2">
+        I Have Paid
+    </button>
+</div>
+
+<button id="payNow" class="bg-blue-500 w-full text-white px-4 py-2 rounded mt-4">Proceed to Pay</button>
+
+</div>
+ 
+  </section>
+
+
+
+
+
+    
+    <section class="px-4 py-[90px] w-full">
+        <div class="container">
+            <p class="text-center font-semibold for ">For Better Experience Download the <br>
+                GlowCosmetics on Google PlayStore or Apple Store on</p>
+            <div class="logos">
+                <img src="./image/app_store.png" class="w-[90px]" alt="">
+                <img src="./image/play_store.png" class="w-[90px]" alt="">
+            </div>
+        </div>
+    </section>
+
+   <div class='footer bg-[#8B3450]' id='footer'>
+        <div class="footer-cont">
+            <div class="footleft">
+               <h1>Logo</h1>
+                <p>Lets make your skin glow </p>
+                <div class="footicons flex items-center ">
+                    <img src='./image/facebook_icon.png' alt="" />
+                    <img src="./image/twitter_icon.png" alt="" />
+                    <img src='./image/linkedin_icon.png' alt="" />
+                </div>
+            </div>
+            <div class="center">
+                <h4>Company</h4>
+                <ul>
+                    <li>Home</li>
+                    <li>About us</li>
+                    <li>Delivery</li>
+                    <li>Privacy policy</li>
+                </ul>
+            </div>
+            <div class="footright">
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li>08026650502</li>
+                    <li>deeyakin@gmail.com</li>
+                </ul>
+            </div>
+
+        </div>
+        <hr />
+        <p class="footer-text text-sm">
+  Copyright <span id="year"></span> The GlowCosmetics - All rights reserved
+</p>
+        <p class="footer-text text-xs">Built by Akinbohun Ifedayo - 08026650502
+</p>
+    </div>
+
+  <script src=""></script>
+ <script type="module">
+  // Set current year in the footer
+   document.getElementById("year").textContent = new Date().getFullYear();
+   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+import { 
+  getAuth,
+  onAuthStateChanged,
+  signOut 
+} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+
+import { 
+  getFirestore, 
+  getDoc,
+  setDoc,
+  getDocs,
+  collection,
+  updateDoc,
+  doc ,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBDdh94XNopWooWOzP0f4hoxstXLGu0lYA",
+  authDomain: "glowcosmetics-9195d.firebaseapp.com",
+  projectId: "glowcosmetics-9195d",
+  storageBucket: "glowcosmetics-9195d.appspot.com", 
+  messagingSenderId: "727828269977",
+  appId: "1:727828269977:web:3b5eae8537656c88376108"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Get elements
+const loginButton = document.getElementById("login-button");
+const profileInitial = document.getElementById("profile-initial");
+const totalPriceElement = document.getElementById("total");
+
+// Check authentication state
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    updateCartBadge()
+    try {
+      const userDocRef = doc(db, "users", user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        
+        if (userData.isAdmin) {
+          profileInitial.textContent = "Hi, Admin";
+        } else {
+          profileInitial.textContent = `Hi, ${userData.name || "User"}`;
+          if (loginButton) loginButton.textContent = "Logout";
+        }
+      } else {
+        Swal.fire({
+          icon: "warning",
+          title: "User data not found",
+          text: "Your profile information is missing.",
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Error fetching user data",
+        text: error.message,
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+    }
+  } else {
+    // User is logged out
+    if (loginButton) loginButton.textContent = "Login";
+  }
+});
+
+
+
+
+async function updateCartBadge() {
+  const user = auth.currentUser;
+  if (!user) {
+    document.getElementById("cart-count").textContent = "0";
+    return;
+  }
+
+  const userRef = doc(db, "users", user.uid);
+  const userSnap = await getDoc(userRef);
+
+  if (userSnap.exists() && userSnap.data().cart) {
+    const cartLength = userSnap.data().cart.length;
+    document.getElementById("cart-count").textContent = cartLength;
+  } else {
+    document.getElementById("cart-count").textContent = "0";
+  }
+}
+
+
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach((input) => {
+    input.addEventListener('change', function () {
+        if (this.value === 'bankTransfer') {
+            document.getElementById('bankDetails').classList.remove('hidden');
+            document.getElementById('payNow').classList.add('hidden');
+        } else {
+            document.getElementById('bankDetails').classList.add('hidden');
+              document.getElementById('payNow').classList.remove('hidden');
+        }
+    });
+});
+
+document.getElementById("payNow").addEventListener("click", function () {
+    const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    if (selectedMethod === "paystack") {
+
+              const Toast = Swal.mixin({
+  toast: true,
+  position: "top-end",
+  showConfirmButton: false,
+  timer: 3000,
+  timerProgressBar: true,
+  didOpen: (toast) => {
+    toast.onmouseenter = Swal.stopTimer;
+    toast.onmouseleave = Swal.resumeTimer;
+  }
+});
+Toast.fire({
+  icon: "error",
+  title: "We are Still Configuring, You will have access to this service soon"
+})
+ document.getElementById('payNow').classList.remove('hidden');
+    } else {
+        alert("Please transfer the money and click 'I Have Paid'.");
+    }
+});
+
+
+const checkEl = document.getElementById('check')
+
+
+
+
+
+
+async function confirmBankTransfer() {
+    const user = auth.currentUser;
+    if (!user) {
+        Swal.fire({
+            icon: "warning",
+            title: "Login First",
+            text: "Please login to confirm payments",
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+        });
+        return; // Stop function execution
+    }
+
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+        Swal.fire({
+            icon: "warning",
+            title: "User data not found",
+            text: "Your profile information is missing.",
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+        });
+        return;
+    }
+
+    const cart = userSnap.data().cart || [];
+    if (cart.length === 0) {
+        Swal.fire({
+            icon: "warning",
+            title: "Your Cart Is Empty",
+            text: "Please add items to the cart",
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+        });
+        return;
+    }
+
+    // Calculate total amount
+    const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const orderId = Date.now().toString();
+
+    // Show confirmation before placing order
+    const result = await Swal.fire({
+        title: "We will be confirming your payment soon, Please check your orders",
+        text: `Your order of ₦${totalAmount} is pending confirmation.`,
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Alright, please Confirm my payment!"
+    });
+
+    if (!result.isConfirmed) {
+        return; // Stop execution if user cancels
+    }
+
+    // Prepare new order object
+    const newOrder = {
+        orderId: orderId,
+        cartItems: cart,
+        totalAmount: totalAmount,
+        status: "Pending", // Admin will confirm later
+        paymentMethod: "Bank Transfer",
+        createdAt: serverTimestamp()
+    };
+
+    try {
+        // Reference to the user's orders subcollection
+        const orderRef = doc(collection(db, `users/${user.uid}/orders`), orderId);
+        await setDoc(orderRef, newOrder);
+
+        // Clear the user's cart
+        await updateDoc(userRef, { cart: [] });
+
+        Swal.fire({
+            title: "Payment confirmation in process!",
+            text: "You will get payment confirmation on your page.",
+            icon: "success"
+        });
+
+        updateCartBadge();
+    } catch (error) {
+        console.error("Error processing order:", error);
+        Swal.fire({
+            icon: "error",
+            title: "Oops!",
+            text: "Failed to place your order. Try again later."
+        });
+    }
+}
+
+
+
+
+checkEl.addEventListener('click', confirmBankTransfer)
+
+// Logout function
+loginButton.addEventListener("click", () => {
+  if(loginButton.textContent === "Logout"){
+    signOut(auth)
+        const Toast = Swal.mixin({
+  toast: true,
+  position: "top-end",
+  showConfirmButton: false,
+  timer: 3000,
+  timerProgressBar: true,
+  didOpen: (toast) => {
+    toast.onmouseenter = Swal.stopTimer;
+    toast.onmouseleave = Swal.resumeTimer;
+  }
+});
+Toast.fire({
+  icon: "success",
+  title: "User Logged Out Successfully"
+})
+    .then(() => {
+      window.location.reload(); // Reload page after logout
+    })
+    .catch((error) => {
+      const Toast = Swal.mixin({
+  toast: true,
+  position: "top-end",
+  showConfirmButton: false,
+  timer: 3000,
+  timerProgressBar: true,
+  didOpen: (toast) => {
+    toast.onmouseenter = Swal.stopTimer;
+    toast.onmouseleave = Swal.resumeTimer;
+  }
+});
+Toast.fire({
+  icon: "error",
+  title: error.message
+});
+    });
+  }
+  
+});
+
+
+
+</script>
+
+
+</body>
+</html>

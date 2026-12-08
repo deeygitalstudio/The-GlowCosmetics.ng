@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>theglowcosmetics</title>
+  <link rel="icon" type="image/png" href="image/logo2.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<header class="bg-[#8B3450] z-[999] text-center fixed top-0  w-full p-2 text-white shadow-md">
+  <p id="profile-initial" class="sm:text-xs text-center text-sm">You don't have an account with us yet, you need to register</p>
+</header>
+  <nav class="z-[999] bg-white top-8 fixed  w-full">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      
+      <!-- Logo -->
+             <a href="./index.html" class="text-2xl text-pink-600 font-bold text-gray-800"><img class="w-[80px] h-[80px]" alt="" src="./image/WhatsApp Image 2025-03-20 at 10.15.32_4a1051f1.jpg"></a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8">
+
+       
+      </div>
+
+ <a id="login-button" class="bg-[#8B3450] text-white cursor-pointer hidden lg:flex  px-7 py-2 rounded hover:bg-[#D2759D]" href="/login.html">Login</a>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu (Sliding from Right) -->
+  <div id="mobile-menu" 
+     class="fixed top-0 right-0 w-2/3 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col space-y-6 p-6 z-50">
+  <button id="close-menu" class="self-end text-gray-600">
+    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Home</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Shop</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">About</a>
+  <a href="#" class="text-gray-600 hover:text-blue-500">Contact</a>
+  <button class="bg-[#8B3450] text-white cursor-pointer px-7 py-2 rounded hover:bg-[#D2759D]">Login</button>
+</div>
+
+
+  </nav>
+
+
+
+  <section class=" mt-[7rem] py-[30px] px-[16px]" >
+ <div class="overflow-x-auto" id="cont">
+    <table class="min-w-full bg-white border border-gray-300 shadow-md rounded-lg">
+        <thead>
+            <tr class="bg-[#8B3450] text-white uppercase text-sm leading-normal">
+                <th class="px-4 py-2">Order ID</th>
+                    <th class="px-4 py-2">User Name</th>
+                    <th class="px-4 py-2">Total amount Paid</th>
+                    <th class="px-4 py-2">payment Method</th>
+                    <th class="px-4 py-2">Status</th>
+            </tr>
+        </thead>
+        <tbody id="orders-table" class="text-gray-700 text-sm"></tbody>
+    </table>
+</div>
+  </section>
+
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, updateDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+  // Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBDdh94XNopWooWOzP0f4hoxstXLGu0lYA",
+    authDomain: "glowcosmetics-9195d.firebaseapp.com",
+    projectId: "glowcosmetics-9195d",
+    storageBucket: "glowcosmetics-9195d.appspot.com",
+    messagingSenderId: "727828269977",
+    appId: "1:727828269977:web:3b5eae8537656c88376108"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+
+
+  // Mobile menu
+  const menuBtn = document.getElementById("menu-btn");
+  const closeBtn = document.getElementById("close-menu");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  if (menuBtn && closeBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.remove("translate-x-full");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      mobileMenu.classList.add("translate-x-full");
+    });
+  } else {
+    console.error("Menu elements not found!");
+  }
+
+  // Authentication state check
+  const loginButton = document.getElementById("login-button");
+  const profileInitial = document.getElementById("profile-initial");
+
+
+
+
+
+// Check authentication state
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    fetchUserOrders()
+    try {
+      const userDocRef = doc(db, "users", user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        
+        if (userData.isAdmin) {
+          profileInitial.textContent = "Hi, Admin";
+           if (loginButton) loginButton.textContent = "Logout";
+        } else {
+          profileInitial.textContent = `Hi, ${userData.name || "User"}`;
+         loginButton.textContent = "Logout";
+        }
+      } else {
+        Swal.fire({
+          icon: "warning",
+          title: "User data not found",
+          text: "Your profile information is missing.",
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Error fetching user data",
+        text: error.message,
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+    }
+  } else {
+    // User is logged out
+    if (loginButton) loginButton.textContent = "Login";
+  }
+});
+
+
+
+
+async function fetchUserOrders() {
+    const user = auth.currentUser;
+    if (!user) {
+        alert("Please log in to view your orders.");
+        return;
+    }
+
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+        alert("User data not found.");
+        return;
+    }
+
+    const userData = userSnap.data();
+    const userName = userData.name || "Unknown User"; // Get user name
+
+    const ordersTable = document.getElementById("orders-table");
+    ordersTable.innerHTML = ""; // Clear previous content
+
+    const ordersRef = collection(db, `users/${user.uid}/orders`);
+    const querySnapshot = await getDocs(ordersRef);
+
+    if (querySnapshot.empty) {
+        ordersTable.innerHTML = `<tr><td colspan="5" class="text-center py-2">No orders found.</td></tr>`;
+        return;
+    }
+
+    querySnapshot.forEach((docSnapshot) => {
+        const order = docSnapshot.data();
+        const orderId = docSnapshot.id;
+
+        ordersTable.innerHTML += `
+            <tr class="border-b text-center">
+                   <td class="px-4 py-2">${orderId}</td>
+                <td class="px-4 py-2">${userName}</td>
+                <td class="px-4 py-2">₦${order.totalAmount}</td>
+                <td class="px-4 py-2">${order.paymentMethod}</td>
+                <td class="px-4 py-2 font-semibold ${order.status === 'Payment Confirmed' ? 'text-green-500' : 'text-red-500'}">
+                    ${order.status}
+                </td>
+            </tr>
+        `;
+    });
+}
+
+ 
+
+
+</script>
+
+</body>
+</html>
