@@ -18,7 +18,8 @@
     <div class="container mx-auto flex justify-between items-center px-6">
       
       <!-- Logo -->
-           <img class="w-[70px] h-[90px]" loading="lazy" alt="" src="./image/logo2.png" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';"></a> 
+          <a href="./index.html" class="text-2xl text-pink-600 font-bold text-gray-800"> 
+   <img class="w-[70px] h-[90px]" loading="lazy" alt="" src="./image/logo2.png" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';"></a>  
 
       <!-- Desktop Menu -->
       <div class="hidden md:flex space-x-8">
@@ -66,7 +67,9 @@
                     <th class="px-4 py-2">User Name</th>
                     <th class="px-4 py-2">Total amount Paid</th>
                     <th class="px-4 py-2">payment Method</th>
-                    <th class="px-4 py-2">Status</th>
+                    <th class="px-4 py-2">Payment Status</th>
+                    <th class="px-4 py-2">Delivery Status</th>
+                    <th class="px-4 py-2">Receipt confirmation</th>
             </tr>
         </thead>
         <tbody id="orders-table" class="text-gray-700 text-sm"></tbody>
@@ -79,7 +82,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, updateDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, updateDoc, collection, getDocs, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
   // Firebase Config
   const firebaseConfig = {
@@ -199,7 +202,7 @@ async function fetchUserOrders() {
     const querySnapshot = await getDocs(ordersRef);
 
     if (querySnapshot.empty) {
-        ordersTable.innerHTML = `<tr><td colspan="5" class="text-center py-2">No orders found.</td></tr>`;
+        ordersTable.innerHTML = `<tr><td colspan="5" class="text-center font-semibold py-2">No orders found.</td></tr>`;
         return;
     }
 
@@ -216,13 +219,52 @@ async function fetchUserOrders() {
                 <td class="px-4 py-2 font-semibold ${order.status === 'Payment Confirmed' ? 'text-green-500' : 'text-red-500'}">
                     ${order.status}
                 </td>
+                <td class="px-4 py-2">
+                  ${order.status === "Payment Confirmed"
+                    ? (order.deliveryStatus || "Processing")
+                     : "Awaiting payment confirmation"}
+                     </td>
+        <td class="px-4 py-2">
+          ${order.customerReceived
+            ? '<span class="font-semibold text-green-700">Received</span>'
+               : order.status === "Payment Confirmed" &&
+                  order.deliveryStatus === "Delivered"
+                ? `<button type="button"
+           class="received-btn bg-[#8B3450] text-white px-3 py-1 rounded"
+           data-order-id="${orderId}">
+           Mark as received
+         </button>`
+      : '<span class="text-gray-500">Available after delivery</span>'}
+        </td>
             </tr>
         `;
     });
 }
 
  
+document.getElementById("orders-table").addEventListener("click", async (event) => {
+  const button = event.target.closest(".received-btn");
+  if (!button) return;
 
+  const user = auth.currentUser;
+  const orderId = button.dataset.orderId;
+  if (!user || !orderId) return;
+
+  button.disabled = true;
+
+  try {
+    await updateDoc(doc(db, `users/${user.uid}/orders/${orderId}`), {
+      customerReceived: true,
+      receivedAt: serverTimestamp()
+    });
+
+    await fetchUserOrders();
+  } catch (error) {
+    console.error("Could not confirm receipt:", error);
+    button.disabled = false;
+    Swal.fire("Error", "Could not update the order. Please try again.", "error");
+  }
+});
 
 </script>
 

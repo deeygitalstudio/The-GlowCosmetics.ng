@@ -70,8 +70,10 @@
 
 
   <section class="mt-[8.5rem] flex flex-col items-center justify-center p-5">
-    <div class="w-[370px] bg-white p-5 rounded-lg">
+    <div class="w-[400px] bg-white p-5 rounded-lg">
   <div class="flex flex-col gap-4">
+   <label for="paymentMethod" class="block font-semibold">
+  Select Payment Method</label>
     <label class="flex items-center gap-2 cursor-pointer">
         <input type="radio" name="paymentMethod" value="paystack" checked>  
         <p class="font-semibold">Pay with Paystack <span class="text-xs text-gray-400">(Comming Soon)</span></p>
@@ -80,16 +82,36 @@
         <input type="radio" name="paymentMethod" value="bankTransfer">  
         <p class="font-semibold">Bank Transfer <span class="text-xs text-gray-400">(Recommended)</span></p>
     </label>
+    <label for="shippingAddress" class="block font-semibold">
+  Delivery address
+</label>
+<textarea
+  id="shippingAddress"
+  required
+  rows="3"
+  placeholder="Enter your full delivery address, including city and state or Motor Park if applicable"
+  class="w-full border rounded p-3"
+></textarea>
+<label for="shippingAddress" class="block font-semibold">
+  Whatsapp Number
+</label>
+<input type="number" name="" id="whatsappNumber" placeholder="Enter your whatsapp number" class="w-full border rounded p-3">
 </div>
 
-<div id="bankDetails" class="hidden  p-4 rounded">
+<div id="bankDetails" class="hidden  p-3 rounded">
     <p><strong>Bank Name:</strong> XYZ Bank</p>
     <p><strong>Account Number:</strong> 0123456789</p>
     <p><strong>Account Name:</strong> Your Business Name</p>
     <p class="text-sm text-gray-600">After making the transfer, click "I Have Paid".</p>
-    <button id="check" class="bg-green-500 text-white px-4 py-2 rounded mt-2">
+    <div class="flex items-center gap-4 mt-2">
+      <button id="check" class="bg-green-500 text-white px-4 py-2 rounded mt-2">
         I Have Paid
     </button>
+    <a  class="text-dark btn btn-danger border-green-500 px-4 py-2 border-2 rounded mt-2" href="./user-orders.html">
+        Order Status
+  </a>
+    </div>
+    
 </div>
 
 <button id="payNow" class="bg-blue-500 w-full text-white px-4 py-2 rounded mt-4">Proceed to Pay</button>
@@ -357,6 +379,32 @@ async function confirmBankTransfer() {
         return;
     }
 
+    //add shipping address validation
+    const shippingAddress = document
+  .getElementById("shippingAddress")
+  .value.trim();
+
+if (!shippingAddress) {
+  Swal.fire({
+    icon: "warning",
+    title: "Delivery address required",
+    text: "Please enter where you want your order shipped."
+  });
+  return;
+}
+    const whatsappNum = document
+  .getElementById("whatsappNumber")
+  .value.trim();
+
+if (!whatsappNum) {
+  Swal.fire({
+    icon: "warning",
+    title: "Whasapp number required",
+    text: "Please provide your whatsapp number for delivery updates"
+  });
+  return;
+}
+
     // Calculate total amount
     const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const orderId = Date.now().toString();
@@ -381,6 +429,8 @@ async function confirmBankTransfer() {
         orderId: orderId,
         cartItems: cart,
         totalAmount: totalAmount,
+        shippingAddress: shippingAddress,
+        WhatsapNumber: whatsappNum,
         status: "Pending", // Admin will confirm later
         paymentMethod: "Bank Transfer",
         createdAt: serverTimestamp()
